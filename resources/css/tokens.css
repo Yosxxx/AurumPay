@@ -1,0 +1,120 @@
+/*
+ * AurumPay design tokens, with the same names as in the FigCraft file.
+ *
+ * Every page has two halves: the glow on top, which is dark in both themes, and the sheet below,
+ * which is dark or light. Only the sheet and tile colours have two values: light-dark(light, dark).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* The dark half */
+  --background: #0b0a0b;
+  --foreground: #f6f5f4;
+  --card: #181618;
+  --muted: #252225;
+  --muted-foreground: #a9a2a9;
+  --border: #353135;
+
+  /* Gold: the brand and the main action */
+  --primary: #d5b034;
+  --primary-foreground: #0b0a0b;
+
+  /* The sheet */
+  --sheet: light-dark(#edebe9, #181618);
+  --sheet-foreground: light-dark(#0b0a0b, #f6f5f4);
+  --sheet-muted: light-dark(#ffffff, #282528);
+  --sheet-muted-foreground: light-dark(#5f585f, #a9a2a9);
+  --sheet-border: light-dark(#cecace, #4a454a);
+  --sheet-raised: light-dark(#ffffff, #302c30);
+  --sheet-raised-active: light-dark(#eae9e6, #4a454a);
+  --sheet-success: light-dark(#0f6733, #33cc73);
+  --sheet-destructive: light-dark(#a71b1b, #f36868);
+
+  /* The action tiles on Home */
+  --tile: light-dark(rgb(255 255 255 / 0.94), #181618);
+  --tile-foreground: light-dark(#0b0a0b, #f6f5f4);
+  --tile-icon: light-dark(#0b0a0b, #d5b034);
+  --tile-icon-foreground: light-dark(#ffffff, #0b0a0b);
+
+  /* The gradient */
+  --glow-ink: #0c0a08;
+  --bronze-dark: #2f1b09;
+  --bronze-deep: #4f2d0d;
+  --bronze: #9a5f17;
+  --glow-gold: #c39d38;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Instrument Sans Variable", "Instrument Sans Stand-in", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-sheet: var(--sheet);
+  --color-sheet-foreground: var(--sheet-foreground);
+  --color-sheet-muted: var(--sheet-muted);
+  --color-sheet-muted-foreground: var(--sheet-muted-foreground);
+  --color-sheet-border: var(--sheet-border);
+  --color-sheet-raised: var(--sheet-raised);
+  --color-sheet-raised-active: var(--sheet-raised-active);
+  --color-sheet-success: var(--sheet-success);
+  --color-sheet-destructive: var(--sheet-destructive);
+  --color-tile: var(--tile);
+  --color-tile-foreground: var(--tile-foreground);
+  --color-tile-icon: var(--tile-icon);
+  --color-tile-icon-foreground: var(--tile-icon-foreground);
+}
+
+@theme {
+  /* Small things 4, fields and tiles 6, messages 8, sheets and windows 12, cards 18 */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 18px;
+
+  --text-label: 11px;
+  --text-label--line-height: 14px;
+  --text-small: 13px;
+  --text-small--line-height: 18px;
+  --text-body: 15px;
+  --text-body--line-height: 22px;
+  --text-input: 16px;
+  --text-input--line-height: 24px;
+  --text-lead: 18px;
+  --text-lead--line-height: 26px;
+  --text-heading: 20px;
+  --text-heading--line-height: 28px;
+  --text-heading--letter-spacing: -0.015em;
+  --text-subtitle: 24px;
+  --text-subtitle--line-height: 30px;
+  --text-subtitle--letter-spacing: -0.015em;
+  --text-title: 32px;
+  --text-title--line-height: 38px;
+  --text-title--letter-spacing: -0.03em;
+  --text-amount-s: 44px;
+  --text-amount-s--line-height: 48px;
+  --text-amount-s--letter-spacing: -0.03em;
+  --text-amount-m: 56px;
+  --text-amount-m--line-height: 60px;
+  --text-amount-m--letter-spacing: -0.03em;
+  --text-amount-l: 72px;
+  --text-amount-l--line-height: 76px;
+  --text-amount-l--letter-spacing: -0.03em;
+  --text-amount-xl: 88px;
+  --text-amount-xl--line-height: 88px;
+  --text-amount-xl--letter-spacing: -0.03em;
+}
