@@ -1,0 +1,108 @@
+/* A phone on its side: there is little height, so nothing may waste it. */
+@custom-variant short (@media (max-height: 480px));
+
+/*
+ * The bronze glow with a fine grain. --deep is where the full bronze sits: at the lowest text,
+ * so words never land on the bright gold. A page moves it with --d. The last 28px go behind the sheet.
+ */
+@utility glow {
+  --deep: var(--d, 60%);
+  color: var(--foreground);
+  background-color: var(--glow-ink);
+  background-image:
+    url("../images/grain.png"),
+    radial-gradient(
+      70% calc(95% - var(--deep)) at 76% 94%,
+      rgb(213 176 52 / 0.55),
+      rgb(213 176 52 / 0.23) 50%,
+      transparent
+    ),
+    linear-gradient(
+      var(--glow-ink),
+      var(--bronze-dark) calc(var(--deep) * 0.3),
+      var(--bronze-deep) calc(var(--deep) * 0.62),
+      var(--bronze) var(--deep),
+      var(--glow-gold) calc(100% - 28px)
+    );
+  background-size: 128px, auto, auto;
+  background-blend-mode: overlay, normal, normal;
+}
+
+/* The same glow for a whole screen: it goes on to pale gold, with black text at the bottom. */
+@utility glow-tall {
+  --deep: 51%;
+  --gold-at: 66%;
+  --shine: 32%;
+  color: var(--foreground);
+  background-color: var(--glow-ink);
+  background-image:
+    url("../images/grain.png"),
+    radial-gradient(
+      66% var(--shine) at 62% 88%,
+      rgb(236 214 143 / 0.65),
+      rgb(236 214 143 / 0.26) 50%,
+      transparent
+    ),
+    linear-gradient(
+      var(--glow-ink),
+      var(--bronze-dark) calc(var(--deep) * 0.35),
+      var(--bronze-deep) calc(var(--deep) * 0.69),
+      var(--bronze) var(--deep),
+      var(--primary) var(--gold-at),
+      #f1dfa6
+    );
+  background-size: 128px, auto, auto;
+  background-blend-mode: overlay, normal, normal;
+}
+
+/* In the dark theme a little of the glow falls onto the top of the sheet. */
+@utility sheet {
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background:
+    linear-gradient(
+        light-dark(transparent, rgb(207 143 44 / 0.17)),
+        light-dark(transparent, rgb(207 143 44 / 0.063)) 40%,
+        transparent
+      )
+      top / 100% 150px no-repeat,
+    var(--sheet);
+}
+
+@layer components {
+  /* On such a screen the glow is only as high as what is in it. The card pages need theirs, for the cards. */
+  @media (max-height: 480px) {
+    .glow-box:not(.keeps-height) {
+      min-height: 0 !important;
+    }
+  }
+}
+
+/* Floating things: the phone menu, windows, messages and cards. */
+@utility shadow-floating {
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.14);
+}
+
+@layer components {
+  .column {
+    @apply mx-auto w-full max-w-[640px] px-5 lg:max-w-[1248px] lg:px-6;
+  }
+
+  /* A row in a list: the hover fill reaches a little past the text. */
+  .row {
+    @apply relative flex w-full items-center gap-3 text-left before:absolute before:-inset-x-2 before:inset-y-0.5 before:rounded-lg before:transition-colors before:duration-150 rounded-lg;
+  }
+
+  .row > * {
+    @apply relative;
+  }
+
+  :is(a, button).row {
+    @apply hover:before:bg-sheet-muted/60 focus-visible:-outline-offset-2;
+  }
+
+  /* The square behind initials and icons in a list */
+  .square {
+    @apply inline-flex size-10.5 shrink-0 select-none items-center justify-center rounded-md bg-sheet-muted text-small font-semibold text-sheet-foreground;
+  }
+
+}

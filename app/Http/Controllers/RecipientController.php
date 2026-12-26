@@ -3,80 +3,68 @@
 namespace App\Http\Controllers;
 
 use App\Models\Recipient;
-use App\Models\User;
+use App\Services\AccountFinder;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
+/**
+ * The people a user saved. The app calls this page "People".
+ */
 class RecipientController extends Controller
 {
-    public function index(Request $request)
+    private const PER_PAGE = 12;
+
+    public function index(Request $request): View
     {
-        $userId = Auth::id();
-        $query = Recipient::where('user_id', $userId);
+        $search = $this->queryText($request, 'search');
 
-        if($request->has('search') && $request->search !=''){
-            $search = $request->search;
-            $query->where(function($q) use ($search){
-                $q->where('recipient_name', 'like', "%{$search}%")
-                ->orWhere('recipient_account_number', 'like', "%{$search}%");
-            });
-        }
+        $recipients = Recipient::where('user_id', $request->user()->id)
+            ->when($search !== '', fn ($query) => $query->whereAny(
+                ['recipient_name', 'recipient_account_number'], 'like', "%$search%"
+            ))
+            ->latest('id')
+            ->paginate(self::PER_PAGE)
+            ->withQueryString();
 
-        $recipients = $query->latest()->paginate(10);
-
-        return view('dashboard.recipients', compact('recipients'));
+        return view('pages.people.index', ['recipients' => $recipients]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request, AccountFinder $accounts): RedirectResponse
     {
-        $request->validate([
-            'account_number' => 'required|exists:users,account_number',
-            'name' => 'required|string|max:255'
+        $user = $request->user();
+        $data = $request->validate([
+            'account_number' => ['required', 'digits:10'],
+            'name' => ['required', 'string', 'max:255'],
         ]);
 
-        if($request->account_number == Auth::user()->account_number){
-            return back()->witherrors(['account_number' => 'You cannot add yourself as a recipient.']);
+        $accounts->findOther($user, $data['account_number']);
+
+        // The database refuses duplicates too, so two requests at once still save one person.
+        $recipient = Recipient::createOrFirst(
+            ['user_id' => $user->id, 'recipient_account_number' => $data['account_number']],
+            ['recipient_name' => $data['name']],
+        );
+
+        if (! $recipient->wasRecentlyCreated) {
+            throw ValidationException::withMessages(['account_number' => 'You already saved this account.']);
         }
 
-        $exists = Recipient::where('user_id', Auth::id())
-            ->where('recipient_account_number', $request->account_number)
-            ->exists();
-
-        if($exists){
-            return back()->withErrors(['account_number' => 'This recipient is already in your list.']);
-        }
-
-        Recipient::create([
-            'user_id' => Auth::id(),
-            'recipient_account_number' => $request->account_number,
-            'recipient_name' => $request->name,
-        ]);
-
-        
-
-        return redirect()->back()->with('success', 'Recipient added successfully!');
+        return redirect()
+            ->route('recipients.index')
+            ->with('success', "{$data['name']} is saved.");
     }
 
-    public function verify(Request $request){
-        $user = User::where('account_number', $request->account_number)->first();
+    /**
+     * Tells the page whose account a number is, while someone types it.
+     */
+    public function verify(Request $request, AccountFinder $accounts): JsonResponse
+    {
+        $data = $request->validate(['account_number' => ['required', 'digits:10']]);
+        $account = $accounts->findOther($request->user(), $data['account_number']);
 
-        if(!$user){
-            return response()->json(['status' => 'error', 'message' => 'Account not found.']);
-        }
-
-        if($user->id == Auth::id()){
-            return response()->json(['status' => 'error', 'message' => 'You cannot add yourself!']);
-        }
-
-        $exists = Recipient::where('user_id', Auth::id())
-            ->where('recipient_account_number', $request->account_number)
-            ->exists();
-
-        if($exists){
-            return response()->json(['status' => 'error', 'message' => 'This Recipient is already in your list.']);
-        }
-
-        return response()->json(['status' => 'success', 'name' => $user->name]);
+        return response()->json(['name' => $account->name]);
     }
-
 }

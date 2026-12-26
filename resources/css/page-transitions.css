@@ -1,0 +1,41 @@
+/*
+ * Going to another page. head.blade.php turns this on, and page.blade.php names the parts.
+ *
+ * The gold, the sheet, the menu and the line under it exist on every page, so they are one solid thing that moves
+ * to its new place, up or down. The words are different on every page: the old ones are gone before the new ones
+ * come, or both would show through each other.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) {
+    animation-duration: 0.36s;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+  }
+
+  ::view-transition-old(*) {
+    animation: page-fade 0.09s linear reverse both;
+  }
+
+  ::view-transition-new(*) {
+    animation: page-fade 0.22s ease-out 0.1s both;
+  }
+
+  ::view-transition-old(.solid) {
+    display: none;
+  }
+
+  ::view-transition-new(.solid) {
+    animation: none;
+  }
+
+  /* The gradient stretches along, so its bright edge stays right behind the sheet. */
+  ::view-transition-new(glow) {
+    height: 100%;
+    object-fit: fill;
+  }
+
+  @keyframes page-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

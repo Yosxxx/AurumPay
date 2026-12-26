@@ -1,0 +1,99 @@
+[x-cloak] {
+  display: none !important;
+}
+
+@layer base {
+  * {
+    @apply border-sheet-border;
+  }
+
+  html {
+    @apply overflow-x-hidden bg-sheet;
+  }
+
+  body {
+    /* Equal-width digits everywhere, so amounts line up and do not jump while they change. */
+    @apply min-h-svh bg-sheet text-body text-sheet-foreground tabular-nums antialiased;
+  }
+
+  /* For buttons and links, when someone uses the keyboard. Fields have none: there the cursor shows it. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* Icon lines stay 1.5px at every size. */
+  svg[stroke="currentColor"] > path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after,
+    ::backdrop {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * A plain bar without arrows, for big screens with a mouse. Not for small ones: a phone, and the phone preview
+ * of a browser, would make the page wider to fit the bar, and then it scrolls sideways.
+ */
+@media (pointer: fine) and (min-width: 1024px) {
+  /* As wide as the window, with or without the bar, so pages line up when you go from one to the next. */
+  body {
+    width: 100vw;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+    background: var(--sheet);
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--sheet-border) content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--sheet-muted-foreground);
+  }
+
+  /* Firefox */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--sheet-border) var(--sheet);
+    }
+  }
+}
+
+/* Printers leave out backgrounds, so the text has to be dark. */
+@media print {
+  :root {
+    color-scheme: light !important;
+    --foreground: black;
+    --sheet: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .glow {
+    background: none;
+  }
+}

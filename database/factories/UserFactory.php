@@ -2,12 +2,15 @@
 
 namespace Database\Factories;
 
+use App\Enums\Currency;
+use App\Models\Pocket;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
+ * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
@@ -15,6 +18,8 @@ class UserFactory extends Factory
      * The current password being used by the factory.
      */
     protected static ?string $password;
+
+    protected static ?string $pin;
 
     /**
      * Define the model's default state.
@@ -28,8 +33,18 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'pin' => static::$pin ??= Hash::make('123456'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    public function withBalance(string $balance, Currency $currency = Currency::BASE): static
+    {
+        return $this->afterCreating(function (User $user) use ($balance, $currency) {
+            Pocket::firstOrCreate(['user_id' => $user->id, 'currency' => $currency])
+                ->forceFill(['balance' => $balance])
+                ->save();
+        });
     }
 
     /**

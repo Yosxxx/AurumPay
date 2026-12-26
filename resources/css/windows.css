@@ -1,0 +1,42 @@
+@layer components {
+  /* Windows: a sheet from the bottom on a phone, a panel in the middle on a big screen. */
+  .window {
+    @apply m-0 mx-auto mt-auto max-h-[92svh] w-full max-w-[600px] rounded-t-xl bg-sheet p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-sheet-foreground;
+    @apply lg:m-auto lg:w-120 lg:rounded-xl lg:border lg:p-8 lg:shadow-floating;
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      overlay 0.25s allow-discrete,
+      display 0.25s allow-discrete;
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  .window[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .window::backdrop {
+    background: rgb(5 4 5 / 0);
+    transition:
+      background 0.2s ease,
+      overlay 0.25s allow-discrete,
+      display 0.25s allow-discrete;
+  }
+
+  .window[open]::backdrop {
+    background: rgb(5 4 5 / 0.72);
+  }
+
+  @starting-style {
+    .window[open] {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+
+    .window[open]::backdrop {
+      background: rgb(5 4 5 / 0);
+    }
+  }
+}
