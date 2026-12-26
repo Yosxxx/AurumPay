@@ -1,0 +1,85 @@
+DEMO ACCOUNTS
+=============
+
+Fill the database with invented people and four months of payments:
+
+    php artisan db:seed
+
+Start again with fresh demo data (this empties the whole database first):
+
+    php artisan migrate:fresh --seed
+
+Everyone has the same password and PIN:
+
+    Password   password
+    PIN        123456
+
+Log in with this one, it has the full history:
+
+    maya.putri@example.com        Maya Putri
+
+The other people. Log in with one of them to see a payment from the other side:
+
+    ayu.lestari@example.com       Ayu Lestari
+    bagas.pratama@example.com     Bagas Pratama
+    citra.wulandari@example.com   Citra Wulandari
+    dimas.saputra@example.com     Dimas Saputra
+    eka.nugroho@example.com       Eka Nugroho
+    fajar.hidayat@example.com     Fajar Hidayat
+    gita.permata@example.com      Gita Permata
+    hana.kusuma@example.com       Hana Kusuma
+    indra.setiawan@example.com    Indra Setiawan
+    lia.anggraini@example.com     Lia Anggraini
+    nadia.rahma@example.com       Nadia Rahma
+    rizky.ramadhan@example.com    Rizky Ramadhan
+
+Do not put these accounts on a public website: everyone can read the password here.
+
+
+WHICH DATABASE
+==============
+
+The file .env decides that. It stays on your own computer and never goes to GitHub.
+
+
+1. SQLite: nothing to install, and what you get without changing anything
+
+    DB_CONNECTION=sqlite
+
+    The data is in database/database.sqlite.
+
+
+2. PostgreSQL on your own computer
+
+    Create a user and an empty database, in psql. The second line asks you to choose a password:
+
+        CREATE USER aurumpay;
+        \password aurumpay
+        CREATE DATABASE aurumpay OWNER aurumpay;
+
+    Put this in .env, with the password you chose after DB_PASSWORD= :
+
+        DB_CONNECTION=pgsql
+        DB_HOST=127.0.0.1
+        DB_PORT=5432
+        DB_DATABASE=aurumpay
+        DB_USERNAME=aurumpay
+        DB_PASSWORD=
+
+    Then fill it:
+
+        php artisan migrate --seed
+
+    "could not find driver" means that PHP has no PostgreSQL support yet.
+    Remove the ; before extension=pdo_pgsql in php.ini. "php --ini" shows where that file is.
+
+
+3. PostgreSQL from a hosting service (Railway, Neon, Supabase and others)
+
+    Your service shows one address with everything in it. Use that one line instead of the six above:
+
+        DB_CONNECTION=pgsql
+        DB_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require
+
+    Everyone who deploys AurumPay uses their own database and their own address.
+    Never write a real one in this file or in .env.example: both are public.
