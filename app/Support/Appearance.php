@@ -7,7 +7,7 @@ namespace App\Support;
  */
 class Appearance
 {
-    public const THEMES = ['auto', 'dark', 'light'];
+    public const THEMES = ['dark', 'light', 'auto'];
 
     public const MENUS = ['floating', 'docked'];
 

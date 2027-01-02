@@ -163,7 +163,7 @@ Alpine components, registered in `app.js`: `fundsForm`, `sendForm`, `convertForm
 
 
 - Two halves on every page: the **glow** (dark in both themes) and the **sheet** (dark or light). Text uses `foreground` on the glow and `sheet-foreground` on the sheet.
-- Use tokens, not raw colours. Two themes: `light-dark(light, dark)`. Theme `auto`, `dark` or `light` is `data-theme` on `<html>`, set by the server, so nothing flashes.
+- Use tokens, not raw colours. Two themes: `light-dark(light, dark)`. Theme `dark` (default), `light` or `auto` is `data-theme` on `<html>`, set by the server, so nothing flashes.
 - `--d` on a page puts the full bronze at its lowest text, so words never land on bright gold.
 - Gold is for the brand and the main action: one gold button per screen.
 - Corners: 4 small, 6 fields and tiles, 8 messages, 12 sheets and windows, 18 cards, pills for buttons.

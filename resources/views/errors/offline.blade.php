@@ -1,7 +1,7 @@
 {{-- The service worker shows its own copy of this page, so everything it needs is inside. --}}
 @php($isBuilt = !Vite::isRunningHot() && file_exists(public_path('build/manifest.json')))
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="{{ App\Support\Appearance::theme() }}">
 
 <head>
     <meta charset="UTF-8">
