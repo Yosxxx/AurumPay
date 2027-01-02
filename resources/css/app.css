@@ -4,6 +4,7 @@
 @import "./tokens.css"; /* colours, sizes and corners */
 @import "./base.css"; /* plain elements, scrollbar, printing */
 @import "./page.css"; /* the gradient, the sheet, rows in a list */
+@import "./glass.css"; /* the material of the phone menu and short messages */
 @import "./cards.css"; /* the four card styles */
 @import "./windows.css"; /* dialogs */
 @import "./page-transitions.css"; /* moving from one page to another */

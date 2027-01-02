@@ -159,7 +159,7 @@ Alpine components, registered in `app.js`: `fundsForm`, `sendForm`, `convertForm
 
 ## Design (`resources/css`)
 
-`tokens.css` colours, sizes, corners · `base.css` elements, scrollbar, print · `page.css` glow, sheet, `short:`, rows, grouped lists · `cards.css` card styles · `windows.css` dialogs · `page-transitions.css` · `fonts.css`
+`tokens.css` colours, sizes, corners · `base.css` elements, scrollbar, print · `page.css` glow, sheet, `short:`, rows, grouped lists · `glass.css` the floating material · `cards.css` card styles · `windows.css` dialogs · `page-transitions.css` · `fonts.css`
 
 
 - Two halves on every page: the **glow** (dark in both themes) and the **sheet** (dark or light). Text uses `foreground` on the glow and `sheet-foreground` on the sheet.
@@ -167,6 +167,7 @@ Alpine components, registered in `app.js`: `fundsForm`, `sendForm`, `convertForm
 - `--d` on a page puts the full bronze at its lowest text, so words never land on bright gold.
 - The look follows Apple, the glow and the gold are ours. Greys have a little blue (red = green, blue +2 to +5), and a higher surface is lighter: `sheet`, `sheet-card`, `sheet-muted`. A window starts one step higher (`windows.css`).
 - Rows that belong together: `group-list` on the `ul` or `dl`. A row under the mouse gets a rounded fill, 8px inside the card, and the lines above and below it fade out. Two columns: add `in-pairs`. Thin lines (0.5px) between rows, no borders around things, quiet buttons are grey and filled.
+- `glass` is only for what floats: the phone menu and short messages. Never for lists, cards or windows. It turns solid with reduced transparency or more contrast. `data-refract` bends the page at its edge (`page/refraction.js`, Chromium only).
 - Gold is for the brand and the main action: one gold action per screen. On a phone with the menu that is Scan, so use `ink` there.
 - Everything you can press shows it: `:active` in `base.css`, a fill for rows. At least 44px to tap.
 - Corners: 6 small, 10 fields and squares, 14 tiles and messages, 20 lists, sheets and windows, 22 cards, pills for buttons.
