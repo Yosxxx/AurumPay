@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0c0a08">
+    <meta name="theme-color" content="#0b0b0d">
     <title>{{ $title }} | AurumPay</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     @if ($glides)

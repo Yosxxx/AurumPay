@@ -165,9 +165,11 @@ Alpine components, registered in `app.js`: `fundsForm`, `sendForm`, `convertForm
 - Two halves on every page: the **glow** (dark in both themes) and the **sheet** (dark or light). Text uses `foreground` on the glow and `sheet-foreground` on the sheet.
 - Use tokens, not raw colours. Two themes: `light-dark(light, dark)`. Theme `dark` (default), `light` or `auto` is `data-theme` on `<html>`, set by the server, so nothing flashes.
 - `--d` on a page puts the full bronze at its lowest text, so words never land on bright gold.
-- Gold is for the brand and the main action: one gold button per screen.
-- Corners: 4 small, 6 fields and tiles, 8 messages, 12 sheets and windows, 18 cards, pills for buttons.
-- Instrument Sans only, equal-width digits everywhere. Type sizes: `text-label` … `text-amount-xl`.
+- The look follows Apple, the glow and the gold are ours. Greys have a little blue (red = green, blue +2 to +5), and a higher surface is lighter: `sheet`, `sheet-card`, `sheet-muted`. A window starts one step higher (`windows.css`).
+- Gold is for the brand and the main action: one gold action per screen. On a phone with the menu that is Scan, so use `ink` there.
+- Everything you can press shows it: `:active` in `base.css`, a fill for rows. At least 44px to tap.
+- Corners: 6 small, 10 fields and squares, 14 tiles and messages, 20 lists, sheets and windows, 22 cards, pills for buttons.
+- San Francisco on Apple devices, Instrument Sans elsewhere, equal-width digits everywhere. Sentence case, no capitals. Type sizes are Apple's text styles: `text-label` … `text-title`, and ours for amounts up to `text-amount-xl`.
 - No active border on fields. Errors have a red one.
 - From one page to another the named parts glide (view transitions, `view-transition-class: solid`). Only after login.
 - Layout changes at 640 and 1024 px, and `short:` for a phone on its side. Check 320, 390, 754, 1024 and 1440 px.

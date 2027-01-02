@@ -7,12 +7,12 @@
 --}}
 @props(['label', 'window', 'value', 'currencies', 'selected'])
 
-<div class="flex h-23 items-center gap-3 rounded-lg bg-sheet-muted px-4">
+<div class="flex h-23 items-center gap-3 rounded-xl bg-sheet-card px-4">
     <div class="flex flex-col gap-1">
         <span class="text-small text-sheet-muted-foreground">{{ $label }}</span>
 
         <button type="button" data-open="{{ $window }}"
-            class="-mx-2 -my-1 inline-flex h-9 items-center gap-2 rounded-full px-2 text-input font-semibold">
+            class="-mx-2 -my-1 inline-flex h-11 items-center gap-2 rounded-full px-2 text-input font-semibold">
             @foreach ($currencies as $currency)
                 <x-pocket.flag :$currency class="size-6.5" x-show="{{ $value }} === '{{ $currency->value }}'"
                     :x-cloak="$currency !== $selected" />

@@ -1,6 +1,6 @@
 // Shows the "No connection" page when a page cannot load. Nothing else is kept:
 // a balance or a payment always comes from the server.
-const CACHE = 'aurumpay-offline-1';
+const CACHE = 'aurumpay-offline-2';
 
 self.addEventListener('install', (event) => {
     event.waitUntil(save().then(() => self.skipWaiting()));

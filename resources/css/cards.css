@@ -3,37 +3,37 @@
    * The account card. Every style sets its own colours here, and the page only names the style.
    */
   .account-card {
-    --ink: #f6f5f4;
-    --quiet: #a9a2a9;
+    --ink: #f5f5f7;
+    --quiet: #a1a1a6;
     --mark: var(--primary);
-    --edge: rgb(213 176 52 / 0.4);
+    --edge: rgb(224 188 94 / 0.4);
     color: var(--ink);
-    border: 1px solid var(--edge);
+    border: 0.5px solid var(--edge);
     background-size: 128px, 128px, auto;
     background-blend-mode: overlay, overlay, normal;
-    background-image: url("../images/grain.png"), url("../images/grain.png"), linear-gradient(159deg, #232125, #0e0d0f 45%, #1a181b);
+    background-image: url("../images/grain.png"), url("../images/grain.png"), linear-gradient(159deg, #2c2c2f, #0e0e10 45%, #1d1d1f);
   }
 
   .account-card[data-style="bronze"] {
     --quiet: #e6d3b5;
     --edge: transparent;
     background-origin: border-box;
-    background-image: url("../images/grain.png"), none, linear-gradient(164deg, #140c04, #3a210a 40%, #6b400f 75%, #9a5f17);
+    background-image: url("../images/grain.png"), none, linear-gradient(164deg, #120e0a, #33251a 40%, #5f4526 75%, #86602f);
   }
 
   .account-card[data-style="white"] {
-    --ink: #0b0a0b;
-    --quiet: #5f585f;
-    --mark: #0b0a0b;
+    --ink: #0b0b0d;
+    --quiet: #6e6e73;
+    --mark: #0b0b0d;
     --edge: rgb(0 0 0 / 0.1);
-    background-image: none, none, linear-gradient(159deg, #ffffff, #ece9e4);
+    background-image: none, none, linear-gradient(159deg, #ffffff, #e8e8ed);
   }
 
   .account-card[data-style="gold"] {
-    --ink: #0b0a0b;
-    --quiet: #0b0a0b;
-    --mark: #0b0a0b;
+    --ink: #0b0b0d;
+    --quiet: #0b0b0d;
+    --mark: #0b0b0d;
     --edge: rgb(0 0 0 / 0.1);
-    background-image: url("../images/grain.png"), none, linear-gradient(159deg, #f1dfa6, #d5b034 40%, #b8912a);
+    background-image: url("../images/grain.png"), none, linear-gradient(159deg, #f5e3be, #e0bc5e 42%, #bd9850);
   }
 }

@@ -26,11 +26,11 @@
                     <span aria-hidden="true" @class([
                         'inline-flex size-8 items-center justify-center rounded-full',
                         $isActive
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-muted text-foreground',
+                            ? 'bg-foreground text-background'
+                            : 'bg-foreground/16 text-foreground',
                     ])>{{ $sign }}</span>
                     <span class="flex flex-col">
-                        <span class="text-label uppercase">{{ $label }}</span>
+                        <span class="text-label">{{ $label }}</span>
                         {{ number_format($counts[$value]) }}
                     </span>
                 </a>

@@ -33,7 +33,7 @@
                 @endforeach
             </ul>
             <div class="mt-3.5 grid gap-2.5">
-                <x-ui.button :href="route('convert.view')" class="lg:w-70">Convert</x-ui.button>
+                <x-ui.button variant="ink" :href="route('convert.view')" class="lg:w-70">Convert</x-ui.button>
                 @if ($closed->isNotEmpty())
                     <x-ui.button variant="outline" :href="route('pockets.create')" class="lg:hidden">Open a pocket</x-ui.button>
                 @endif

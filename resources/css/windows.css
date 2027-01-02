@@ -1,13 +1,19 @@
 @layer components {
   /* Windows: a sheet from the bottom on a phone, a panel in the middle on a big screen. */
   .window {
+    /* One step higher than the page, so in the dark theme everything in it is one step lighter. */
+    --sheet: light-dark(#f2f2f7, #1d1d1f);
+    --sheet-card: light-dark(#ffffff, #2c2c2f);
+    --sheet-field: light-dark(#ffffff, #333336);
+    --sheet-muted: light-dark(#e8e8ed, #3a3a3d);
+    --sheet-raised-active: light-dark(#dcdce1, #48484b);
     @apply m-0 mx-auto mt-auto max-h-[92svh] w-full max-w-[600px] rounded-t-xl bg-sheet p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-sheet-foreground;
-    @apply lg:m-auto lg:w-120 lg:rounded-xl lg:border lg:p-8 lg:shadow-floating;
+    @apply lg:m-auto lg:w-120 lg:rounded-xl lg:p-8 lg:shadow-floating;
     transition:
       opacity 0.2s ease,
-      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-      overlay 0.25s allow-discrete,
-      display 0.25s allow-discrete;
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 0.32s allow-discrete,
+      display 0.32s allow-discrete;
     opacity: 0;
     transform: translateY(1.5rem);
   }
@@ -21,8 +27,8 @@
     background: rgb(5 4 5 / 0);
     transition:
       background 0.2s ease,
-      overlay 0.25s allow-discrete,
-      display 0.25s allow-discrete;
+      overlay 0.32s allow-discrete,
+      display 0.32s allow-discrete;
   }
 
   .window[open]::backdrop {

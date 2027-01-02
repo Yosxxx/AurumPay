@@ -7,8 +7,8 @@
  */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(*) {
-    animation-duration: 0.36s;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+    animation-duration: 0.32s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   ::view-transition-old(*) {
