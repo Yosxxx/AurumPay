@@ -28,6 +28,11 @@ startCards();
 startPageButtons();
 startPhoneMenu();
 
+// Bends the page at the edge of the glass phone menu.
+if (document.querySelector('[data-refract]')) {
+    import('./page/refraction').catch(() => {});
+}
+
 // Only the first page has the 3D card, so only that page loads the 3D code.
 const card3d = document.querySelector('[data-card-3d]');
 

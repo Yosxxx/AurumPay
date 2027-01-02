@@ -71,7 +71,7 @@
 
         <section aria-labelledby="pockets" class="hidden lg:block">
             <h2 id="pockets" class="mb-2 text-heading font-semibold">Your pockets</h2>
-            <ul>
+            <ul class="group-list">
                 @foreach ($pockets as $pocket)
                     <li class="flex h-17 items-center gap-3">
                         <x-pocket.row :currency="$pocket->currency" :amount="$pocket->balance" />

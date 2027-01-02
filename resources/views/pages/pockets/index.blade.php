@@ -23,7 +23,7 @@
     <div class="lg:grid lg:grid-cols-[minmax(0,600px)_minmax(0,480px)] lg:justify-between lg:gap-12 lg:pt-4">
         <section aria-label="Your pockets">
             <h2 class="mb-2 hidden text-heading font-semibold lg:block">Your pockets</h2>
-            <ul>
+            <ul class="group-list">
                 @foreach ($pockets as $pocket)
                     <li>
                         <a href="{{ route('dashboard.overview', ['pocket' => $pocket->currency->value]) }}" class="row h-17">
@@ -33,7 +33,7 @@
                 @endforeach
             </ul>
             <div class="mt-3.5 grid gap-2.5">
-                <x-ui.button :href="route('convert.view')" class="lg:w-70">Convert</x-ui.button>
+                <x-ui.button variant="ink" :href="route('convert.view')" class="lg:w-70">Convert</x-ui.button>
                 @if ($closed->isNotEmpty())
                     <x-ui.button variant="outline" :href="route('pockets.create')" class="lg:hidden">Open a pocket</x-ui.button>
                 @endif

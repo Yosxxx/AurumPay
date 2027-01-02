@@ -13,8 +13,8 @@
     url("../images/grain.png"),
     radial-gradient(
       70% calc(95% - var(--deep)) at 76% 94%,
-      rgb(213 176 52 / 0.55),
-      rgb(213 176 52 / 0.23) 50%,
+      rgb(224 188 94 / 0.55),
+      rgb(224 188 94 / 0.23) 50%,
       transparent
     ),
     linear-gradient(
@@ -39,8 +39,8 @@
     url("../images/grain.png"),
     radial-gradient(
       66% var(--shine) at 62% 88%,
-      rgb(236 214 143 / 0.65),
-      rgb(236 214 143 / 0.26) 50%,
+      rgb(245 227 190 / 0.65),
+      rgb(245 227 190 / 0.26) 50%,
       transparent
     ),
     linear-gradient(
@@ -49,7 +49,7 @@
       var(--bronze-deep) calc(var(--deep) * 0.69),
       var(--bronze) var(--deep),
       var(--primary) var(--gold-at),
-      #f1dfa6
+      var(--gold-pale)
     );
   background-size: 128px, auto, auto;
   background-blend-mode: overlay, normal, normal;
@@ -60,8 +60,8 @@
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   background:
     linear-gradient(
-        light-dark(transparent, rgb(207 143 44 / 0.17)),
-        light-dark(transparent, rgb(207 143 44 / 0.063)) 40%,
+        light-dark(transparent, rgb(201 165 97 / 0.17)),
+        light-dark(transparent, rgb(201 165 97 / 0.063)) 40%,
         transparent
       )
       top / 100% 150px no-repeat,
@@ -89,7 +89,7 @@
 
   /* A row in a list: the hover fill reaches a little past the text. */
   .row {
-    @apply relative flex w-full items-center gap-3 text-left before:absolute before:-inset-x-2 before:inset-y-0.5 before:rounded-lg before:transition-colors before:duration-150 rounded-lg;
+    @apply relative flex w-full items-center gap-3 text-left before:absolute before:-inset-x-2 before:inset-y-0.5 before:rounded-md before:transition-colors before:duration-150 rounded-md;
   }
 
   .row > * {
@@ -97,12 +97,73 @@
   }
 
   :is(a, button).row {
-    @apply hover:before:bg-sheet-muted/60 focus-visible:-outline-offset-2;
+    @apply hover:before:bg-(--row-hover) active:before:bg-(--row-press) focus-visible:-outline-offset-2;
+  }
+
+  /* Rows that belong together lie on one card. The thin lines start after the icon. */
+  .group-list {
+    --line-from: 54px;
+    @apply rounded-xl bg-sheet-card px-4 py-2;
+  }
+
+  dl.group-list {
+    --line-from: 0px;
+  }
+
+  .group-list > * {
+    @apply relative;
+  }
+
+  .group-list > * + *::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: var(--line-from);
+    height: 0.5px;
+    background: var(--hairline);
+    transition: opacity 0.15s ease-out;
+  }
+
+  /* The fill stays 8px inside the card, so its corners are 20 - 8 = 12. */
+  .group-list .row::before {
+    @apply -inset-x-2 inset-y-0 rounded-[12px] ease-out;
+  }
+
+  /*
+   * A row with a fill needs no lines: its own (above) and that of the next row (below) fade out.
+   * It has a fill under the mouse, while you press it, and when it is the chosen one.
+   */
+  .group-list > :has(.row:is(:active, .keeps-fill[aria-pressed="true"]))::after,
+  .group-list > :has(.row:is(:active, .keeps-fill[aria-pressed="true"])) + *::after {
+    opacity: 0;
+  }
+
+  @media (hover: hover) {
+    .group-list > :has(:is(a, button).row:hover)::after,
+    .group-list > :has(:is(a, button).row:hover) + *::after {
+      opacity: 0;
+    }
+  }
+
+  /* Two columns on a big screen: the row below is the next but one, and the second row is at the top too. */
+  @media (min-width: 1024px) {
+    .in-pairs > :nth-child(2)::after {
+      display: none;
+    }
+
+    .in-pairs > :has(.row:is(:hover, :active)) + *:not(:has(.row:is(:hover, :active)))::after {
+      opacity: 1;
+    }
+
+    .in-pairs > :has(.row:is(:hover, :active)) + * + *::after {
+      opacity: 0;
+    }
   }
 
   /* The square behind initials and icons in a list */
   .square {
-    @apply inline-flex size-10.5 shrink-0 select-none items-center justify-center rounded-md bg-sheet-muted text-small font-semibold text-sheet-foreground;
+    @apply inline-flex size-10.5 shrink-0 select-none items-center justify-center rounded-md bg-(--square) text-small font-semibold text-sheet-foreground;
   }
 
 }

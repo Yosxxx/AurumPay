@@ -31,7 +31,7 @@
             @if ($error) aria-invalid="true" @endif
             @if ($problem || $error || $hint || isset($help)) aria-describedby="{{ $id }}-help" @endif
             @if ($problem) x-bind:class="{{ $problem }} && '{{ $wrong }}'" x-bind:aria-invalid="!!{{ $problem }}" @endif
-            {{ $attributes->class(['h-13 w-full min-w-0 rounded-md bg-sheet-muted px-4 text-input outline-hidden placeholder:text-sheet-muted-foreground', $wrong => $error]) }}>
+            {{ $attributes->class(['h-13 w-full min-w-0 rounded-md bg-sheet-field px-4 text-input outline-hidden placeholder:text-sheet-muted-foreground', $wrong => $error]) }}>
         @if ($problem || $error)
             <span aria-hidden="true" @if ($problem) x-show="{{ $problem }}" x-cloak @endif
                 class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sheet-destructive">

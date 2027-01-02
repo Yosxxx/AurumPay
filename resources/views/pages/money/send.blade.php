@@ -76,7 +76,7 @@
             <div x-bind:class="{ 'max-lg:hidden': step !== 2 }">
                 @include('pages.money.send.how-much')
             </div>
-            <div class="max-lg:hidden lg:mt-5 lg:border-t lg:pt-3" x-bind:class="{ 'max-lg:hidden': step !== 3 }">
+            <div class="max-lg:hidden lg:mt-5" x-bind:class="{ 'max-lg:hidden': step !== 3 }">
                 @include('pages.money.send.check')
             </div>
         </section>

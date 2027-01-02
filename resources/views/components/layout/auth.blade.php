@@ -14,7 +14,7 @@
                     <x-ui.logo class="h-37.5 text-primary" />
                 </a>
             <p
-                class="text-[36px] font-semibold uppercase leading-9 tracking-[-0.03em] xl:text-amount-s xl:leading-[42px] text-background">
+                class="text-[36px] font-semibold leading-10 tracking-[-0.03em] xl:text-amount-s xl:leading-[42px] text-background">
                     Know where<br>your money went
                 </p>
         </div>

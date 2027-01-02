@@ -123,7 +123,8 @@ class AccountTest extends TestCase
     public function test_the_look_is_remembered_on_this_device(): void
     {
         $this->withoutVite()->actingAs(User::factory()->create());
-        $this->get(route('appearance.view'))->assertSee('data-theme="auto"', false);
+        $this->get(route('appearance.view'))->assertSee('data-theme="dark"', false);
+        $this->withCookie('theme', 'auto')->get(route('appearance.view'))->assertSee('data-theme="auto"', false);
 
         $this->post(route('appearance.update'), ['theme' => 'pink', 'menu' => 'floating'])->assertSessionHasErrors('theme');
         $this->post(route('appearance.update'), ['theme' => 'light', 'menu' => 'docked', 'hide_menu' => '1'])

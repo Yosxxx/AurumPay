@@ -1,7 +1,7 @@
 @props(['title' => null, 'kind' => 'problem'])
 
 <div role="{{ $kind === 'problem' ? 'alert' : 'status' }}"
-    {{ $attributes->class('flex gap-3 rounded-lg bg-sheet-muted px-4 py-4') }}>
+    {{ $attributes->class('flex gap-3 rounded-lg bg-sheet-card px-4 py-4') }}>
     @if ($kind === 'problem')
         <x-heroicon-o-exclamation-triangle class="size-6 shrink-0 text-sheet-destructive" />
     @else

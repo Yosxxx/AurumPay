@@ -11,7 +11,7 @@
     </x-slot:top>
 
     @if ($recipients->isNotEmpty())
-        <ul class="lg:grid lg:grid-cols-2 lg:gap-x-20 lg:pt-1">
+        <ul class="group-list in-pairs lg:grid lg:grid-cols-2 lg:gap-x-8">
             @foreach ($recipients as $person)
                 <li>
                     <a href="{{ route('transfer.view', ['account_number' => $person->recipient_account_number]) }}"

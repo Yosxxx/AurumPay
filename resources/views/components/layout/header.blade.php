@@ -26,13 +26,13 @@
                 @php($isActive = request()->routeIs($activeFor))
                 <a href="{{ route($route) }}" @if ($isActive) aria-current="page" @endif
                     @class([
-                        'relative flex h-10 items-center rounded-sm px-4 font-medium transition-colors duration-150',
+                        'relative flex h-11 items-center rounded-full px-4 font-medium transition-colors duration-150',
                         $isActive ? 'text-foreground' : 'text-foreground/70 hover:text-foreground',
                     ])>
-                    {{ $label }}
+                    <span class="relative">{{ $label }}</span>
                     @if ($isActive)
                         <span aria-hidden="true"
-                            class="absolute inset-x-4 bottom-0.5 h-[1.5px] bg-foreground [view-transition-class:solid] [view-transition-name:menu-line]"></span>
+                            class="absolute inset-x-0 inset-y-1 rounded-full bg-foreground/14 [view-transition-class:solid] [view-transition-name:menu-line]"></span>
                     @endif
                 </a>
             @endforeach

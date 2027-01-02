@@ -2,46 +2,64 @@
  * AurumPay design tokens, with the same names as in the FigCraft file.
  *
  * Every page has two halves: the glow on top, which is dark in both themes, and the sheet below,
- * which is dark or light. Only the sheet and tile colours have two values: light-dark(light, dark).
+ * which is dark or light. Only the sheet, tile and glass colours have two values: light-dark(light, dark).
+ *
+ * Greys are Apple's: red and green are equal and blue is a little higher. In the dark theme a surface that is
+ * higher is lighter: sheet, card, then what lies on a card.
  */
 :root {
   color-scheme: light dark;
 
   /* The dark half */
-  --background: #0b0a0b;
-  --foreground: #f6f5f4;
-  --card: #181618;
-  --muted: #252225;
-  --muted-foreground: #a9a2a9;
-  --border: #353135;
+  --background: #0b0b0d;
+  --foreground: #f5f5f7;
+  --card: #1d1d1f;
+  --muted: #2c2c2f;
+  --muted-foreground: #a1a1a6;
+  --border: #424245;
 
-  /* Gold: the brand and the main action */
-  --primary: #d5b034;
-  --primary-foreground: #0b0a0b;
+  /* Gold: the brand and the main action, one on a screen. Apple names no gold, so this is ours in its manner: soft, not mustard. */
+  --primary: #e0bc5e;
+  --primary-foreground: #0b0b0d;
 
   /* The sheet */
-  --sheet: light-dark(#edebe9, #181618);
-  --sheet-foreground: light-dark(#0b0a0b, #f6f5f4);
-  --sheet-muted: light-dark(#ffffff, #282528);
-  --sheet-muted-foreground: light-dark(#5f585f, #a9a2a9);
-  --sheet-border: light-dark(#cecace, #4a454a);
-  --sheet-raised: light-dark(#ffffff, #302c30);
-  --sheet-raised-active: light-dark(#eae9e6, #4a454a);
+  --sheet: light-dark(#f2f2f7, #111113);
+  --sheet-foreground: light-dark(#1d1d1f, #f5f5f7);
+  --sheet-card: light-dark(#ffffff, #1d1d1f); /* grouped lists */
+  --sheet-field: light-dark(#ffffff, #2c2c2f);
+  --sheet-muted: light-dark(#e8e8ed, #2c2c2f); /* neutral buttons, and squares on a card */
+  --sheet-muted-foreground: light-dark(#6a6a6f, #a1a1a6);
+  --sheet-border: light-dark(#d2d2d7, #424245);
+  --sheet-raised-active: light-dark(#dcdce1, #3a3a3d);
+  --hairline: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12));
+  /* See-through, so they add up: a square stays visible on a row that lights up. */
+  --square: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
+  --row-hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.05));
+  --row-press: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08));
   --sheet-success: light-dark(#0f6733, #33cc73);
   --sheet-destructive: light-dark(#a71b1b, #f36868);
 
   /* The action tiles on Home */
-  --tile: light-dark(rgb(255 255 255 / 0.94), #181618);
-  --tile-foreground: light-dark(#0b0a0b, #f6f5f4);
-  --tile-icon: light-dark(#0b0a0b, #d5b034);
-  --tile-icon-foreground: light-dark(#ffffff, #0b0a0b);
+  --tile: light-dark(#ffffff, #1d1d1f);
+  --tile-foreground: light-dark(#1d1d1f, #f5f5f7);
+  --tile-icon: light-dark(#e8e8ed, #333336);
+  --tile-icon-foreground: light-dark(#1d1d1f, #f5f5f7);
+
+  /* Liquid Glass: only for what floats above the page, never for lists or cards (see glass.css) */
+  --glass: light-dark(rgb(252 252 254 / 0.72), rgb(38 38 43 / 0.72));
+  --glass-bending: light-dark(rgb(252 252 254 / 0.56), rgb(30 30 34 / 0.56));
+  --glass-solid: light-dark(#fcfcfe, #2c2c2f);
+  --rim-bright: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.42));
+  --rim-faint: light-dark(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+  --rim-back: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.2));
 
   /* The gradient */
-  --glow-ink: #0c0a08;
-  --bronze-dark: #2f1b09;
-  --bronze-deep: #4f2d0d;
-  --bronze: #9a5f17;
-  --glow-gold: #c39d38;
+  --glow-ink: #0b0b0d;
+  --bronze-dark: #271d13;
+  --bronze-deep: #46321c;
+  --bronze: #86602f;
+  --glow-gold: #c9a561;
+  --gold-pale: #f5e3be;
 }
 
 :root[data-theme="dark"] {
@@ -52,8 +70,16 @@
   color-scheme: light;
 }
 
+@media (prefers-contrast: more) {
+  :root {
+    --sheet-muted-foreground: light-dark(#424245, #d2d2d7);
+    --hairline: light-dark(rgb(0 0 0 / 0.4), rgb(255 255 255 / 0.4));
+  }
+}
+
 @theme inline {
-  --font-sans: "Instrument Sans Variable", "Instrument Sans Stand-in", ui-sans-serif, system-ui, sans-serif;
+  /* San Francisco on Apple devices, where it is part of the system. Elsewhere ours. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Instrument Sans Variable", "Instrument Sans Stand-in", ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -68,7 +94,8 @@
   --color-sheet-muted: var(--sheet-muted);
   --color-sheet-muted-foreground: var(--sheet-muted-foreground);
   --color-sheet-border: var(--sheet-border);
-  --color-sheet-raised: var(--sheet-raised);
+  --color-sheet-card: var(--sheet-card);
+  --color-sheet-field: var(--sheet-field);
   --color-sheet-raised-active: var(--sheet-raised-active);
   --color-sheet-success: var(--sheet-success);
   --color-sheet-destructive: var(--sheet-destructive);
@@ -79,31 +106,32 @@
 }
 
 @theme {
-  /* Small things 4, fields and tiles 6, messages 8, sheets and windows 12, cards 18 */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 18px;
+  /* Small things 6, fields and squares 10, tiles and messages 14, lists, sheets and windows 20, cards 22 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 22px;
 
+  /* Apple's text styles: caption, footnote, subhead, body, title 3, title 2, large title. Amounts are ours. */
   --text-label: 11px;
-  --text-label--line-height: 14px;
+  --text-label--line-height: 13px;
   --text-small: 13px;
   --text-small--line-height: 18px;
   --text-body: 15px;
-  --text-body--line-height: 22px;
-  --text-input: 16px;
-  --text-input--line-height: 24px;
-  --text-lead: 18px;
-  --text-lead--line-height: 26px;
+  --text-body--line-height: 20px;
+  --text-input: 17px;
+  --text-input--line-height: 22px;
+  --text-lead: 17px;
+  --text-lead--line-height: 22px;
   --text-heading: 20px;
-  --text-heading--line-height: 28px;
+  --text-heading--line-height: 25px;
   --text-heading--letter-spacing: -0.015em;
-  --text-subtitle: 24px;
-  --text-subtitle--line-height: 30px;
+  --text-subtitle: 22px;
+  --text-subtitle--line-height: 28px;
   --text-subtitle--letter-spacing: -0.015em;
-  --text-title: 32px;
-  --text-title--line-height: 38px;
+  --text-title: 34px;
+  --text-title--line-height: 41px;
   --text-title--letter-spacing: -0.03em;
   --text-amount-s: 44px;
   --text-amount-s--line-height: 48px;

@@ -1,0 +1,48 @@
+@layer components {
+  /*
+   * Liquid Glass. Only for things that float above the page: the phone menu and short messages.
+   * The blur is here, and page/refraction.js bends the page at the edge where a browser can do that.
+   */
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: saturate(180%) blur(28px);
+    backdrop-filter: saturate(180%) blur(28px);
+    box-shadow:
+      0 10px 34px rgb(0 0 0 / 0.28),
+      0 1px 3px rgb(0 0 0 / 0.16);
+  }
+
+  /* Light on the edge: brightest at the top left, like on a thick piece of glass. */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(135deg, var(--rim-bright), var(--rim-faint) 38%, var(--rim-faint) 62%, var(--rim-back));
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  /* Thinner, or nobody sees the bend */
+  .glass.is-refracting {
+    background: var(--glass-bending);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: var(--glass-solid);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .glass,
+    .glass.is-refracting {
+      background: var(--glass-solid);
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+  }
+}

@@ -45,7 +45,7 @@
                     {{ $user->pocket(Currency::BASE)->formatted() }}
                     </p>
                 <h2 class="mt-4 font-semibold lg:mt-6 lg:text-lead">Account info</h2>
-                <dl class="mt-1">
+                <dl class="group-list mt-2">
                     <x-ui.info-row label="Name">{{ $user->name }}</x-ui.info-row>
                     <x-ui.info-row label="Account number" :copy="$user->account_number">
                         {{ Money::account($user->account_number) }}

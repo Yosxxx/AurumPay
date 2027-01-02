@@ -8,7 +8,7 @@
         <div class="mb-3 flex items-center justify-between lg:mb-6">
             <h2 id="{{ $id }}-title" class="text-heading font-semibold lg:text-subtitle">{{ $title }}</h2>
             <button type="button" data-close aria-label="Close"
-                class="hidden size-10 items-center justify-center rounded-full bg-sheet-muted transition-colors duration-150 hover:bg-sheet-border lg:inline-flex">
+                class="hidden size-11 items-center justify-center rounded-full bg-sheet-muted transition-colors duration-150 hover:bg-sheet-raised-active lg:inline-flex">
                 <x-heroicon-o-x-mark class="size-5" />
             </button>
         </div>

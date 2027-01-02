@@ -16,7 +16,7 @@
 
     <x-slot:right>
         <a href="{{ route('activity.index', ['find' => 1]) }}" aria-label="Search your history"
-            class="inline-flex size-11 items-center justify-center rounded-full border border-foreground/18 bg-foreground/6">
+            class="inline-flex size-11 items-center justify-center rounded-full bg-foreground/12">
             <x-heroicon-o-magnifying-glass class="size-5" />
         </a>
         <x-layout.account-button :href="route('dashboard.more')" />

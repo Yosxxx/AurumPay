@@ -2,7 +2,7 @@
 @props(['id', 'title', 'currencies', 'pick', 'chosen'])
 
 <x-ui.window :$id :$title>
-    <ul>
+    <ul class="group-list">
         @foreach ($currencies as $currency)
             <li>
                 <button type="button" class="row h-17"

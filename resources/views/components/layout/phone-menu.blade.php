@@ -22,17 +22,18 @@
 
 @if ($fade && !$isDocked)
     <div aria-hidden="true"
-        class="no-print pointer-events-none fixed inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent via-sheet/90 via-50% to-sheet [view-transition-class:solid] [view-transition-name:menu-fade] short:hidden lg:hidden">
+        class="no-print pointer-events-none fixed inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent via-sheet/50 via-50% to-sheet/90 [view-transition-class:solid] [view-transition-name:menu-fade] short:hidden lg:hidden">
     </div>
 @endif
 
-<nav aria-label="Main" data-phone-menu @if (Appearance::hidesMenu()) data-hides @endif
+<nav aria-label="Main" data-phone-menu @if (!$isDocked) data-refract @endif
+    @if (Appearance::hidesMenu()) data-hides @endif
     @class([
-        'no-print fixed z-20 bg-sheet-raised lg:hidden',
+        'no-print glass fixed z-20 lg:hidden',
         '[view-transition-class:solid] [view-transition-name:phone-menu]',
         'transition-transform duration-250 data-away:translate-y-[calc(100%+2.5rem)]',
-        'inset-x-0 bottom-0 flex h-23 justify-center rounded-t-xl border-t border-sheet-raised-active px-1 pb-[env(safe-area-inset-bottom)] pt-3' => $isDocked,
-        'bottom-[max(1.5rem,env(safe-area-inset-bottom))] short:bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full p-1.5 shadow-floating' => !$isDocked,
+        'inset-x-0 bottom-0 flex h-23 justify-center rounded-t-xl px-1 pb-[env(safe-area-inset-bottom)] pt-3' => $isDocked,
+        'bottom-[max(1.5rem,env(safe-area-inset-bottom))] short:bottom-2 left-1/2 flex -translate-x-1/2 gap-1 rounded-full p-1.5' => !$isDocked,
     ])>
     @foreach ($items as $item)
         <x-dynamic-component :component="$isDocked ? 'layout.docked-item' : 'layout.floating-item'" :label="$item['label']"
