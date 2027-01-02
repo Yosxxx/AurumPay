@@ -5,7 +5,7 @@
         <x-money.action-tile label="Add" icon="plus" :href="route('funds.add', $here)" data-window="deposit" />
     </li>
     <li>
-        <x-money.action-tile label="Send" icon="arrow-up" :href="route('transfer.view', $here)" />
+        <x-money.action-tile label="Send" icon="arrow-up" main :href="route('transfer.view', $here)" />
     </li>
     <li>
         <x-money.action-tile label="Convert" icon="arrows-up-down" :href="route('convert.view', $here)" />

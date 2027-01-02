@@ -1,6 +1,6 @@
 @props(['currencies'])
 
-<ul>
+<ul class="group-list">
     @foreach ($currencies as $currency)
         <li class="flex h-17 items-center gap-3">
             <x-pocket.row :$currency />

@@ -20,7 +20,7 @@
             <fieldset>
                 <legend class="mb-3 text-input font-semibold">Theme</legend>
                 <div class="grid grid-cols-3 gap-3">
-                    @foreach (['auto' => 'Automatic', 'dark' => 'Dark', 'light' => 'Light'] as $value => $label)
+                    @foreach (['dark' => 'Dark', 'light' => 'Light', 'auto' => 'Automatic'] as $value => $label)
                         <label class="{{ $option }}">
                             <input type="radio" name="theme" value="{{ $value }}" class="peer sr-only"
                                 @checked(Appearance::theme() === $value)>

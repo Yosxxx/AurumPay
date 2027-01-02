@@ -27,7 +27,7 @@
         <main class="contents text-background">
             <div class="text-background lg:self-end lg:pb-17">
                 <h1
-                    class="text-title font-semibold uppercase leading-[35px] max-[359px]:text-[28px] max-[359px]:leading-8 lg:text-amount-m lg:leading-14 xl:text-amount-l xl:leading-[72px]">
+                    class="text-title font-semibold leading-[38px] max-[359px]:text-[28px] max-[359px]:leading-8 lg:text-amount-m lg:leading-14 xl:text-amount-l xl:leading-[72px]">
                         Know where<br>your money went
                     </h1>
                 <p class="mt-3 max-w-130 lg:mt-4 lg:text-lead">
@@ -39,7 +39,7 @@
                     Create an account
                 </x-ui.button>
                 <x-ui.button variant="dark" :href="route('login')"
-                    class="mt-1 max-lg:h-12 max-lg:border-transparent max-lg:font-medium lg:mt-3">
+                    class="mt-1 max-lg:h-12 max-lg:bg-transparent max-lg:font-medium lg:mt-3">
                         I already have an account
                     </x-ui.button>
             </div>

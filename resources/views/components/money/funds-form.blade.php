@@ -51,7 +51,7 @@
     </div>
 
     @if ($isOut)
-        <dl @class(['mt-2', 'lg:hidden' => $inWindow])>
+        <dl @class(['group-list mt-3', 'lg:hidden' => $inWindow])>
             <x-ui.info-row label="You keep">
                 <span x-text="keep">{{ $have }}</span>
             </x-ui.info-row>

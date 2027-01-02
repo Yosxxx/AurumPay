@@ -34,7 +34,7 @@ export function lightRoom(renderer, front) {
         panel(new Vector3(-7, 1, 3), [4, 12], [0.3, 1], [
             [-6, 0.5, '#d98f3c'], [-1, 0.8, '#ffd79a'], [1, 3, '#fff3df'], [3, 0.7, '#ffd79a'], [6, 0.5, '#d98f3c'],
         ]),
-        panel(new Vector3(-1, -6, 5), [8, 3], [1, 0], [[-4, 1.4, '#ffd79a'], [4, 0.8, '#d5b034']]),
+        panel(new Vector3(-1, -6, 5), [8, 3], [1, 0], [[-4, 1.4, '#ffd79a'], [4, 0.8, '#e0bc5e']]),
     );
 
     const generator = new PMREMGenerator(renderer);

@@ -1,4 +1,4 @@
-{{-- gold: the main action. ink: the strongest neutral one. outline: beside another button. dark: an outline on the gold part of the glow. danger: something that cannot be undone. --}}
+{{-- gold: the main action. ink: the strongest neutral one. outline: a quiet grey one, beside another button. dark: the same on the gold part of the glow. danger: something that cannot be undone. --}}
 @props(['variant' => 'gold', 'size' => 'md', 'href' => null, 'type' => 'button'])
 
 @php
@@ -8,9 +8,9 @@
         match ($variant) {
             'ink' => 'bg-sheet-foreground text-sheet hover:bg-sheet-foreground/85 disabled:hover:bg-sheet-foreground',
             'light' => 'bg-foreground text-background hover:bg-foreground/85',
-            'outline' => 'border border-sheet-border text-sheet-foreground hover:bg-sheet-muted',
+            'outline' => 'bg-sheet-muted text-sheet-foreground hover:bg-sheet-raised-active',
             'danger' => 'bg-sheet-destructive text-sheet hover:bg-sheet-destructive/85',
-            'dark' => 'border border-background text-background hover:bg-background/10',
+            'dark' => 'bg-background/12 text-background hover:bg-background/20',
             default
                 => 'bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary)_88%,black)] disabled:hover:bg-primary',
         },

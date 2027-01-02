@@ -32,6 +32,11 @@
     cursor: pointer;
   }
 
+  /* Everything you can press shows it. Rows in a list get a fill instead (page.css). */
+  :is(a, button:not(:disabled), label:has(input)):active:not(.row) {
+    opacity: 0.72;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

@@ -4,7 +4,7 @@
     <x-slot:top>
         <div class="mt-5 flex items-center gap-4 lg:mt-12">
             <span aria-hidden="true"
-                class="inline-flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-heading font-semibold text-primary-foreground">
+                class="inline-flex size-16 shrink-0 items-center justify-center rounded-full bg-foreground/16 text-heading font-semibold text-foreground">
                 {{ App\Support\Text::initials($user->name) }}
             </span>
             <div class="min-w-0">
@@ -14,7 +14,7 @@
         </div>
     </x-slot:top>
 
-    <ul class="lg:max-w-120">
+    <ul class="group-list lg:max-w-120">
         <x-ui.menu-link label="Pockets" icon="wallet" :href="route('pockets.index')" />
         <x-ui.menu-link label="People" icon="users" :href="route('recipients.index')" />
         <x-ui.menu-link label="Appearance" icon="swatch" :href="route('appearance.view')" />

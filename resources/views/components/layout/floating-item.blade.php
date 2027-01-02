@@ -12,7 +12,7 @@
         'flex h-12 w-13 items-center justify-center rounded-full transition-colors duration-150',
         match (true) {
             $isScan => 'bg-primary text-primary-foreground',
-            $isActive => 'bg-sheet-raised-active text-sheet-foreground',
+            $isActive => 'bg-sheet-foreground/14 text-sheet-foreground',
             default => 'text-sheet-muted-foreground hover:text-sheet-foreground',
         },
     ])>

@@ -16,14 +16,14 @@
             <li>
                 <a href="{{ route('transfer.view', ['account_number' => $person->recipient_account_number]) }}"
                     title="{{ $person->recipient_name }}" aria-label="Send to {{ $person->recipient_name }}"
-                    class="square size-12 text-body transition-colors duration-150 hover:bg-sheet-border">
+                    class="square size-12 text-body transition-colors duration-150 hover:bg-sheet-raised-active">
                     {{ App\Support\Text::initials($person->recipient_name) }}
                 </a>
             </li>
         @endforeach
         <li>
             <a href="{{ route('recipients.create') }}" title="Add a person" aria-label="Add a person"
-                class="square size-12 border border-sheet-border bg-transparent transition-colors duration-150 hover:bg-sheet-muted">
+                class="square size-12 transition-colors duration-150 hover:bg-sheet-raised-active">
                 <x-heroicon-o-plus class="size-4.5" />
             </a>
         </li>

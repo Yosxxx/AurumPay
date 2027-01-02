@@ -1,4 +1,4 @@
-<dl>
+<dl class="group-list">
     {{-- On a phone the name and the amount are in the headline. --}}
     <x-ui.info-row label="Account number" class="lg:hidden">
         <span x-text="accountText"></span>
@@ -6,7 +6,7 @@
     <x-ui.info-row label="Note" class="lg:hidden">
         <span x-text="notes || 'None'"></span>
     </x-ui.info-row>
-    <x-ui.info-row label="To" class="max-lg:hidden">
+    <x-ui.info-row label="To" class="max-lg:hidden lg:after:hidden">
         <span x-text="name ? `${name}, ${accountText}` : '–'">–</span>
     </x-ui.info-row>
     <x-ui.info-row label="You keep">

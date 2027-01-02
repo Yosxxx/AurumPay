@@ -1,12 +1,12 @@
 {{-- The service worker shows its own copy of this page, so everything it needs is inside. --}}
 @php($isBuilt = !Vite::isRunningHot() && file_exists(public_path('build/manifest.json')))
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="{{ App\Support\Appearance::theme() }}">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0c0a08">
+    <meta name="theme-color" content="#0b0b0d">
     <title>No connection | AurumPay</title>
     @if ($isBuilt)
         <style>

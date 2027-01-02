@@ -8,7 +8,7 @@
 
     <input id="{{ $id }}" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="{{ $id }}-help"
         x-on:input="type($event)" x-effect="show($el)"
-        class="h-13 w-full rounded-md bg-sheet-muted px-4 text-input outline-hidden placeholder:text-sheet-muted-foreground">
+        class="h-13 w-full rounded-md bg-sheet-field px-4 text-input outline-hidden placeholder:text-sheet-muted-foreground">
 
     <div id="{{ $id }}-help" class="mt-2 text-small text-sheet-muted-foreground">
         {{ $slot }}
