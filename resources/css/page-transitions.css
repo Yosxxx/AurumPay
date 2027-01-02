@@ -33,6 +33,28 @@
     object-fit: fill;
   }
 
+  /*
+   * From one pocket to another: both pictures fade at the same time and add up, so what is the same in both
+   * (the buttons, the menu) stands still, and only the amounts and the list change.
+   */
+  :root:active-view-transition-type(pocket) {
+    &::view-transition-group(*) {
+      animation-duration: 0.2s;
+    }
+
+    &::view-transition-old(*) {
+      animation: page-fade 0.2s linear reverse both;
+    }
+
+    &::view-transition-new(*) {
+      animation: page-fade 0.2s linear both;
+    }
+
+    &::view-transition-new(.solid) {
+      animation: none;
+    }
+  }
+
   @keyframes page-fade {
     from {
       opacity: 0;

@@ -173,7 +173,7 @@ Alpine components, registered in `app.js`: `fundsForm`, `sendForm`, `convertForm
 - Corners: 6 small, 10 fields and squares, 14 tiles and messages, 20 lists, sheets and windows, 22 cards, pills for buttons.
 - San Francisco on Apple devices, Instrument Sans elsewhere, equal-width digits everywhere. Sentence case, no capitals. Type sizes are Apple's text styles: `text-label` … `text-title`, and ours for amounts up to `text-amount-xl`.
 - No active border on fields. Errors have a red one.
-- From one page to another the named parts glide (view transitions, `view-transition-class: solid`). Only after login.
+- From one page to another the named parts glide (view transitions, `view-transition-class: solid`). Only after login. Between two pockets on Home only what differs fades, 0.2s (type `pocket`, set in `head.blade.php`).
 - Layout changes at 640 and 1024 px, and `short:` for a phone on its side. Check 320, 390, 754, 1024 and 1440 px.
 - The custom scrollbar is only for a mouse from 1024 px. Below that it makes phone previews scroll sideways.
 
