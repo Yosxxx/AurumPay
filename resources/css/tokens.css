@@ -32,6 +32,11 @@
   --sheet-border: light-dark(#d2d2d7, #424245);
   --sheet-raised: light-dark(#ffffff, #2c2c2f);
   --sheet-raised-active: light-dark(#dcdce1, #3a3a3d);
+  --hairline: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12));
+  /* See-through, so they add up: a square stays visible on a row that lights up. */
+  --square: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
+  --row-hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.05));
+  --row-press: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08));
   --sheet-success: light-dark(#0f6733, #33cc73);
   --sheet-destructive: light-dark(#a71b1b, #f36868);
 
@@ -61,6 +66,7 @@
 @media (prefers-contrast: more) {
   :root {
     --sheet-muted-foreground: light-dark(#424245, #d2d2d7);
+    --hairline: light-dark(rgb(0 0 0 / 0.4), rgb(255 255 255 / 0.4));
   }
 }
 

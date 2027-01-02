@@ -14,7 +14,7 @@
         </div>
     </x-slot:top>
 
-    <ul class="lg:max-w-120">
+    <ul class="group-list lg:max-w-120">
         <x-ui.menu-link label="Pockets" icon="wallet" :href="route('pockets.index')" />
         <x-ui.menu-link label="People" icon="users" :href="route('recipients.index')" />
         <x-ui.menu-link label="Appearance" icon="swatch" :href="route('appearance.view')" />

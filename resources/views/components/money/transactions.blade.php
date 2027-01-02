@@ -8,8 +8,8 @@
 
 <div>
     @foreach ($days as $day => $items)
-        <h3 class="pb-1 pt-4 text-small text-sheet-muted-foreground first:pt-0">{{ $day }}</h3>
-        <ul>
+        <h3 class="px-4 pb-1.5 pt-5 text-small text-sheet-muted-foreground first:pt-0">{{ $day }}</h3>
+        <ul class="group-list">
             @foreach ($items as $tx)
                 <li>
                     <a href="{{ route('activity.show', $tx) }}" class="row h-15">

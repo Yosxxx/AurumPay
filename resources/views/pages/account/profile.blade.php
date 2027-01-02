@@ -32,7 +32,7 @@
 
         <section aria-labelledby="info" class="hidden lg:block">
             <h2 id="info" class="text-input font-semibold">Account info</h2>
-            <dl class="mt-1">
+            <dl class="group-list mt-2">
                 <x-ui.info-row label="Account number" :copy="$user->account_number">
                     {{ App\Support\Money::account($user->account_number) }}
                 </x-ui.info-row>

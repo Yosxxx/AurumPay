@@ -11,12 +11,12 @@
 
 @if ($people->isNotEmpty())
     <h2 class="mt-7 text-input font-semibold lg:sr-only">People you saved</h2>
-    <ul class="mt-1 lg:mt-3">
+    <ul class="group-list mt-2 lg:mt-4">
         @foreach ($people as $person)
             <li>
                 <button type="button" x-on:click="choose({{ Js::from($person->forScript()) }})"
                     x-bind:aria-pressed="account === '{{ $person->recipient_account_number }}'"
-                    class="row h-16 aria-pressed:before:bg-sheet-muted">
+                    class="row keeps-fill h-16 aria-pressed:before:bg-(--row-press)">
                     <x-people.row :name="$person->recipient_name" :account="$person->recipient_account_number" />
                 </button>
             </li>

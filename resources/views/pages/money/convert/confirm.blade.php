@@ -8,7 +8,7 @@
     <x-form.error class="mt-3.5" x-show="!missing">{{ $message }}</x-form.error>
 @enderror
 
-<dl class="mt-3.5">
+<dl class="group-list mt-3.5">
     <x-ui.info-row label="Rate">
         <span x-text="rateText">{{ App\Support\Money::rate($rates[$start->value][$goal->value], $start, $goal) }}</span>
     </x-ui.info-row>

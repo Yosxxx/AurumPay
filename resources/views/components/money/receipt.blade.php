@@ -26,7 +26,7 @@
     </x-slot:top>
 
     <div class="lg:grid lg:grid-cols-[minmax(0,620px)_280px] lg:justify-between lg:gap-12 lg:pt-4">
-        <dl>{{ $slot }}</dl>
+        <dl class="group-list self-start">{{ $slot }}</dl>
         <div class="no-print mt-6 grid grid-cols-2 gap-x-3 gap-y-2.5 lg:mt-0 lg:grid-cols-1 lg:content-start lg:gap-3">
             {{ $actions }}
             <x-ui.button variant="outline" :href="route('activity.index')" class="max-lg:hidden">All transactions</x-ui.button>

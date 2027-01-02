@@ -23,7 +23,7 @@
     <div class="lg:grid lg:grid-cols-[minmax(0,600px)_minmax(0,480px)] lg:justify-between lg:gap-12 lg:pt-4">
         <section aria-label="Your pockets">
             <h2 class="mb-2 hidden text-heading font-semibold lg:block">Your pockets</h2>
-            <ul>
+            <ul class="group-list">
                 @foreach ($pockets as $pocket)
                     <li>
                         <a href="{{ route('dashboard.overview', ['pocket' => $pocket->currency->value]) }}" class="row h-17">
